@@ -9,11 +9,6 @@
 #include <limits>
 #include <cfloat>
 
-#define FLOAT_MIN std::numeric_limits<float>::min()
-#define FLOAT_MAX std::numeric_limits<float>::max()
-#define MIN_DOUBLE std::numeric_limits<double>::min()
-#define MAX_DOUBLE std::numeric_limits<double>::max()
-
 enum TYPES
 {
     T_INT,
@@ -28,6 +23,8 @@ class ScalarConverter
     private :
         ScalarConverter();
         ~ScalarConverter();
+        ScalarConverter(ScalarConverter const &src);
+        ScalarConverter	&operator=(ScalarConverter const &rhs);
     public :
     static void convert(std::string &input);
         

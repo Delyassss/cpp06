@@ -6,17 +6,15 @@ ScalarConverter::ScalarConverter()
 ScalarConverter::~ScalarConverter()
 {
 }
-ScalarConverter::ScalarConverter(const ScalarConverter &copy)
+ScalarConverter::ScalarConverter(ScalarConverter const &src)
 {
-    *this = copy;
+    *this = src;
 }
-
-ScalarConverter &ScalarConverter::operator=(const ScalarConverter &copy)
+ScalarConverter	&ScalarConverter::operator=(ScalarConverter const &rhs)
 {
-    (void)copy;
-    return *this;
+	(void)rhs;
+	return *this;
 }
-
 TYPES input_type(std::string &input)
 {
     if (isChar(input))
@@ -41,11 +39,14 @@ int isChar(std::string &literal)
 int isInt(std::string &literal)
 {
     if (literal.length() == 1 && isdigit(literal[0]))
-        return 1;
-    for (size_t i = 0; i < literal.length(); i++)
+     return 1;
+
+    size_t i = 0;
+    if (literal[i] == '+' || literal[i] == '-')
+            i++;
+
+    for (; i < literal.length(); i++)
     {
-        if (literal[0] == '+' || literal[0] == '-')
-            continue;
         if (!isdigit(literal[i]))
         {
             return 0;
@@ -56,16 +57,17 @@ int isInt(std::string &literal)
 
 int isFloat(std::string &literal)
 {
-    if (literal.length() == 1)
-        return 0; 
+    if (literal.length() == 1 || literal[literal.length() - 1] != 'f')
+        return 0;
+    size_t i = 0;
+    if (literal[i] == '+' || literal[i] == '-')
+            i++;
     int  point = 0;
-    for (size_t i = 0; i < literal.length() - 1; i++)
+    for ( ; i < literal.length() - 1; i++)
     {
-        if (literal[0] == '+' || literal[0] == '-')
-            continue;
         if (literal[i] == '.')
             point++;
-        if (point > 1 || literal[literal.length() - 1] != 'f')
+        if (point > 1)
             return 0;
         if (literal[i] != '.' && !isdigit(literal[i]))
             return (0);
@@ -77,11 +79,12 @@ int isDouble(std::string &literal)
 {
     if (literal.length() == 1)
         return 0; 
+    size_t i = 0;
+    if (literal[i] == '+' || literal[i] == '-')
+            i++;
     int  point = 0;
-    for (size_t i = 0; i < literal.length(); i++)
+    for (; i < literal.length(); i++)
     {
-        if (literal[0] == '+' || literal[0] == '-')
-            continue;
         if (literal[i] == '.')
             point++;
         if (point > 1)
@@ -227,7 +230,7 @@ void printSomething(std::string &input)
         std::cout << "float: -inff" << std::endl;
         std::cout << "double: -inf" << std::endl;
     }
-    else if (input == "+inf" || input == "+inff")
+    else if (input == "+inf" || input == "+inff" || input == "inff" || input == "inf")
     {
         std::cout << "char: impossible" << std::endl;
         std::cout << "int: impossible" << std::endl;
@@ -242,10 +245,10 @@ void printSomething(std::string &input)
         std::cout << "double: impossible" << std::endl;
     }
 }
+
 void ScalarConverter::convert(std::string &input)
 {  
    TYPES tp = input_type(input);
-
    switch (tp)
    {
     case T_CHAR :

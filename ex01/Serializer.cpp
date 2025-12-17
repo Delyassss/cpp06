@@ -4,6 +4,18 @@
 Serializer::Serializer()
 {
 }
+
+Serializer::Serializer(Serializer const &other)
+{
+	*this = other;
+}
+
+
+Serializer &Serializer::operator=(Serializer const &other)
+{
+    (void)other;
+	return (*this);
+}
 Serializer::~Serializer()
 {
 }

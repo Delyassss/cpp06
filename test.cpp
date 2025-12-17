@@ -32,7 +32,21 @@ int main() {
     A *a = new B();
     a->pt();
     a->c();
+    //std::cout << b.y; // Undefined behavior, as A and B are not related.
+    delete a;
+
+    float myFloat = 42.5f;
+    // 1. static_cast fails: "Float* and char* are not compatible."
+    // char* rawBytes = static_cast<char*>(&myFloat); // ERROR
+
+    // 2. reinterpret_cast works: "Treat these 4 bytes as a char array."
+    char* rawBytes = reinterpret_cast<char*>(&myFloat);
+
+    // Now you can print the raw bytes of the float!
+    for (int i = 0; i < sizeof(float); i++)
+    std::cout << std::hex << (int)rawBytes[i] << " ";
+    // Output: 0 0 2a 42 (Little Endian for 42.5)
+    
     
 
-    //std::cout << b.y; // Undefined behavior, as A and B are not related.
 }
