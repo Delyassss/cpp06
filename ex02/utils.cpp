@@ -36,7 +36,7 @@ void identify(Base* p)
     }
     else
     {
-        std::cout << "Dynamic cast failed" << std::endl;
+        std::cout << "Dynamic cast failed in all cases" << std::endl;
     }
 }
 
@@ -50,7 +50,7 @@ void identify(Base& p) // we know ref cant be null so imagine if dynamic return 
     }
     catch (std::exception &e)
     {
-        std::cout << e.what() << std::endl;
+        (void)e;
         try 
         {
             B &b = dynamic_cast<B &>(p);
@@ -59,7 +59,7 @@ void identify(Base& p) // we know ref cant be null so imagine if dynamic return 
         }
         catch (std::exception &e)
         {
-            std::cout << e.what() << std::endl;
+            (void)e;
             try 
             {
                 C &c = dynamic_cast<C &>(p);
@@ -68,7 +68,7 @@ void identify(Base& p) // we know ref cant be null so imagine if dynamic return 
             }
             catch (std::exception &e)
             {
-                std::cout << e.what() << std::endl;
+                (void)e;
             }
         }
     }

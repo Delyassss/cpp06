@@ -31,7 +31,7 @@ int main() {
 
     A *a = new B();
     a->pt();
-    a->c();
+    //a->c();
     //std::cout << b.y; // Undefined behavior, as A and B are not related.
     delete a;
 
@@ -44,8 +44,16 @@ int main() {
 
     // Now you can print the raw bytes of the float!
     for (int i = 0; i < sizeof(float); i++)
-    std::cout << std::hex << (int)rawBytes[i] << " ";
+    std::cout << std::hex <<  (int)rawBytes[i] << std::endl;
     // Output: 0 0 2a 42 (Little Endian for 42.5)
+
+    std::string s = "2147483648";
+    double r = atof(s.c_str());
+    float d = static_cast<float>(r);
+    printf("%f\n", d);
+    std::cout << d << std::endl;
+    return 0;
+
     
     
 

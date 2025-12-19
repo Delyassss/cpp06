@@ -26,8 +26,7 @@ class ScalarConverter
         ScalarConverter(ScalarConverter const &src);
         ScalarConverter	&operator=(ScalarConverter const &rhs);
     public :
-    static void convert(std::string &input);
-        
+        static void convert(std::string &input);  
     };
     
     TYPES input_type(std::string &input);

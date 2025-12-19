@@ -100,10 +100,10 @@ void printChar(std::string &input)
     if (!isprint(input[0]))
         std::cout << "char: Non displayable" << std::endl;
     else
-        std::cout << "char: " << input[0] << std::endl;
+        std::cout << "char: '" << input[0] << "'" << std::endl;
     std::cout << "int: " << static_cast<int>(input[0]) << std::endl;
-    std::cout << "float: " << static_cast<float>(input[0]) << "f" << std::endl;
-    std::cout << "double: " << static_cast<double>(input[0]) << std::endl;
+    std::cout << "float: " << static_cast<float>(input[0]) << ".0f" << std::endl;
+    std::cout << "double: " << static_cast<double>(input[0]) << ".0" << std::endl;
 }
 
 void printDouble(std::string &input)
@@ -115,31 +115,38 @@ void printDouble(std::string &input)
     else
     {
         if (isprint(static_cast<char>(stdd)))
-         std::cout << "char: " << static_cast<char>(stdd) << std::endl;
+         std::cout << "char: '" << static_cast<char>(stdd) << "'" << std::endl;
         else
          std::cout << "char: Non displayable" << std::endl;
     }
 
+/*                                    int                                          */
     if (stdd < static_cast<double>(INT_MIN) || stdd > static_cast<double>(INT_MAX))
         std::cout << "int: impossible" << std::endl;
     else
         std::cout << "int: " << static_cast<int>(stdd) << std::endl;
 
+/*                                    float                                        */
     if (static_cast<float>(stdd) < -FLT_MAX || static_cast<float>(stdd) > FLT_MAX)
         std::cout << "float: impossible" << std::endl;
     else
     {
         std::cout << "float: " << static_cast<float>(stdd);
-        if (stdd - static_cast<int>(stdd) == 0)
-            std::cout << ".0";
+        if (stdd < 1000000.0 && stdd > -1000000.0)
+        {
+            if (stdd == floor(stdd))
+                std::cout << ".0";
+        }
         std::cout << "f" << std::endl;
     }
+
+/*                                    double                                       */
     if (stdd < -DBL_MAX ||  stdd > DBL_MAX)
         std::cout << "double: impossible" << std::endl;
     else
     {
         std::cout << "double: " << stdd;
-        if (stdd - static_cast<int>(stdd) == 0)
+        if (stdd == floor(stdd))
             std::cout << ".0";
         std::cout << std::endl;
     }
@@ -147,71 +154,81 @@ void printDouble(std::string &input)
 
 void printFloat(std::string &input)
 {
-    float stdd = std::atof(input.c_str());
+    double stdd = std::atof(input.c_str());
     
     if (stdd < 0 || stdd > 127)
     std::cout << "char: impossible" << std::endl;
     else
     {
         if (isprint(static_cast<char>(stdd)))
-        std::cout << "char: " << static_cast<char>(stdd) << std::endl;
+        std::cout << "char: '" << static_cast<char>(stdd) << "'" << std::endl;
         else
         std::cout << "char: Non displayable" << std::endl;
     }
-    
-    if (stdd < static_cast<float>(INT_MIN) || stdd > static_cast<float>(INT_MAX))
+/*                                    int                                          */
+    if (stdd < static_cast<double>(INT_MIN) || stdd > static_cast<double>(INT_MAX))
         std::cout << "int: impossible" << std::endl;
     else
         std::cout << "int: " << static_cast<int>(stdd) << std::endl;
 
-    if (stdd < -FLT_MAX || stdd >FLT_MAX)
+/*                                    float                                        */
+    if (stdd < static_cast<double>(-FLT_MAX) || stdd > static_cast<double>(FLT_MAX))
         std::cout << "float: impossible" << std::endl;
     else
     {
         std::cout << "float: " << stdd;
-        if (stdd - static_cast<int>(stdd) == 0)
-            std::cout << ".0" ;
+        if (stdd < 1000000.0 && stdd > -1000000.0)
+        {
+            if (stdd == floor(stdd))
+                std::cout << ".0" ;
+        }
         std::cout << "f" << std::endl;
     }
+/*                                    double                                       */
     if (static_cast<double>(stdd) < -DBL_MAX || static_cast<double>(stdd) > DBL_MAX)
         std::cout << "double: impossible" << std::endl;
     else
     {
         std::cout << "double: " << static_cast<double>(stdd);
-        if (stdd - static_cast<int>(stdd) == 0)
-            std::cout << ".0";
+        if (stdd < 1000000.0 && stdd > -1000000.0)
+        {
+            if (stdd == floor(stdd))
+                std::cout << ".0";
+        }
         std::cout << std::endl;
     }
 }
 
 void printInt(std::string &input)
 {
-    long stdd = std::atol(input.c_str());
+    double stdd = std::atol(input.c_str());
 
     if (stdd < 0 || stdd > 127)
         std::cout << "char: impossible" << std::endl;
     else
     {
         if (isprint(static_cast<char>(stdd)))
-            std::cout << "char: " << static_cast<char>(stdd) << std::endl;
+            std::cout << "char: '" << static_cast<char>(stdd) << "'" << std::endl;
         else
             std::cout << "char: Non displayable" << std::endl;
     }
-
-    if (stdd < INT_MIN || stdd > INT_MAX)
+/*                                    int                                          */
+    if (stdd < static_cast<double>(INT_MIN) || stdd > static_cast<double>(INT_MAX))
         std::cout << "int: impossible" << std::endl;
     else
         std::cout << "int: " << static_cast<int>(stdd)<< std::endl;
 
-    if (static_cast<float>(stdd) < -FLT_MAX || static_cast<float>(stdd) > FLT_MAX)
-        std::cout << "float: impossible" << std::endl;
-    else
-        std::cout << "float: " << static_cast<float>(stdd) << ".0f" << std::endl;
+/*                                    float                                        */
+    std::cout << "float: " << static_cast<float>(stdd);
+        if (stdd < 1000000.0 && stdd > -1000000.0)
+            std::cout << ".0";
+    std::cout << "f" << std::endl;
 
-    if (static_cast<double>(stdd) < -DBL_MAX || static_cast<double>(stdd) > DBL_MAX)
-        std::cout << "double: impossible" << std::endl;
-    else
-        std::cout << "double: " << static_cast<double>(stdd) << ".0" << std::endl;
+/*                                    double                                       */
+    std::cout << "double: " << static_cast<double>(stdd);
+        if (stdd < 1000000.0 && stdd > -1000000.0)
+            std::cout << ".0";
+        std::cout << std::endl;
 }
 
 void printSomething(std::string &input)
